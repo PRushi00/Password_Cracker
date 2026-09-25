@@ -35,7 +35,7 @@ class AuthenticationBackend(abc.ABC):
         status rather than raising.
         """
 
-    def validate_target(self, target: Target) -> None:
+    def validate_target(self, target: Target) -> None:  # noqa: B027
         """Optionally validate that ``target`` is usable by this backend.
 
         Default is a no-op. Backends may override to reject, e.g., a target
@@ -43,5 +43,5 @@ class AuthenticationBackend(abc.ABC):
         on rejection.
         """
 
-    def close(self) -> None:  # pragma: no cover - default no-op
+    def close(self) -> None:  # noqa: B027  # pragma: no cover
         """Release any resources held by the backend."""

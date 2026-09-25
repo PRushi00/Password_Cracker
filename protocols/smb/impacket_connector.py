@@ -28,7 +28,7 @@ class ImpacketConnector(SmbConnector):
     @staticmethod
     def _load():
         try:
-            from impacket.smbconnection import SMBConnection, SessionError
+            from impacket.smbconnection import SessionError, SMBConnection
         except ImportError as exc:  # pragma: no cover - env dependent
             raise BackendError(
                 "impacket is not installed; run 'pip install impacket'"

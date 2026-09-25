@@ -30,7 +30,7 @@ import abc
 class SmbConnector(abc.ABC):
     """Abstract SMB transport+auth boundary."""
 
-    def check_ready(self) -> None:
+    def check_ready(self) -> None:  # noqa: B027
         """Raise if the connector cannot be used (e.g. library missing).
 
         Called once by the backend before a run so an unusable backend fails

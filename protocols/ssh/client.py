@@ -18,7 +18,7 @@ import abc
 
 
 class SshConnector(abc.ABC):
-    def check_ready(self) -> None:
+    def check_ready(self) -> None:  # noqa: B027
         """Raise if the connector cannot be used (e.g. library missing)."""
 
     @abc.abstractmethod

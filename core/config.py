@@ -94,7 +94,9 @@ def load_config(path: str | None = None) -> Config:
                 with open(path, "r", encoding="utf-8") as fh:
                     raw = yaml.safe_load(fh) or {}
             except Exception as exc:  # pragma: no cover
-                raise ConfigError(f"could not parse config {path}: {exc}")
+                raise ConfigError(
+                    f"could not parse config {path}: {exc}"
+                ) from exc
 
     if not isinstance(raw, dict):
         raise ConfigError("config root must be a mapping")

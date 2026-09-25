@@ -48,5 +48,5 @@ def create_backend(name: str, **kwargs) -> AuthenticationBackend:
     except KeyError:
         raise ConfigError(
             f"unknown protocol '{name}'. Available: {available_protocols()}"
-        )
+        ) from None
     return factory(**kwargs)

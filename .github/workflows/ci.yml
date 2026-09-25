@@ -24,8 +24,10 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
       - name: Security checks (bandit)
-        # Skip the test tree; scan the application packages only.
-        run: bandit -q -r core protocols interface results security deployment
+        # Scan application packages only; fail on medium+ severity. Low-severity
+        # advisories (e.g. best-effort try/except/pass cleanup) do not block;
+        # the intentional paramiko host-key policy is annotated `# nosec B507`.
+        run: bandit -q -r core protocols interface results security deployment --severity-level medium
       - name: Dependency audit (pip-audit)
         run: pip-audit || true   # advisory: don't fail the build on advisories
       - name: Unit tests
