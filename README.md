@@ -66,8 +66,29 @@ isolated sshd (`scripts/ssh_lab.sh`).
 
 Supported protocols: `smb` (impacket), `ssh` (paramiko), `mock` (dry-run/tests).
 
-**M3 (next):** professionalization — packaging, installer, config management,
-docs + architecture diagrams, examples, CI/CD, release versioning.
+**Milestone 3 — in progress.** Professionalization: `pyproject.toml` packaging,
+GitHub Actions CI (`.github/workflows/ci.yml`: ruff + bandit + pip-audit +
+pytest), full docs under [`docs/`](docs/), and a `register_backend()` developer
+API so new protocols need no core changes.
+
+**Portable-toolkit deployment.** The toolkit runs *in place from activated
+removable media* and refuses to run from a plain local copy (an opsec guardrail
+— see [docs/security-model.md](docs/security-model.md) for its limits). Project
+root is detected dynamically; nothing hardcodes a path or USB serial. See
+[docs/usb-deployment.md](docs/usb-deployment.md) and
+[docs/backup-restore.md](docs/backup-restore.md); manage a deployment with
+`python3 -m deployment status|activate`.
+
+### Docs
+
+[architecture](docs/architecture.md) ·
+[installation](docs/installation.md) ·
+[configuration](docs/configuration.md) ·
+[protocol-development](docs/protocol-development.md) ·
+[testing](docs/testing.md) ·
+[security-model](docs/security-model.md) ·
+[usb-deployment](docs/usb-deployment.md) ·
+[backup-restore](docs/backup-restore.md)
 
 ### Running the integration lab
 
