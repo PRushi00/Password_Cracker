@@ -31,6 +31,34 @@ filesystem unless `security.allow_credential_store_on_unsafe_fs` is set.
 > For credential storage on removable media, use an **encrypted volume**
 > (LUKS/dm-crypt, or VeraCrypt) — not chmod. That is the real control.
 
+### The `allow_credential_store_on_unsafe_fs` override
+
+The refusal is the secure default and does not change. The override is an
+explicit, per-config opt-in for authorized-lab use on media you accept is
+unprotected:
+
+| `store_successful_password` | filesystem enforces 0600 | `allow_credential_store_on_unsafe_fs` | result |
+|:--:|:--:|:--:|:--|
+| false | — | — | nothing stored (default) |
+| true | yes | any | success credential stored `0600` |
+| true | **no** | `false`/missing | **refused** — export stays credential-free |
+| true | **no** | `true` | success credential stored (permissions **not** enforced) |
+
+Even with the override, the privacy rules are unchanged: only the single
+confirmed credential is written, never a failed attempt or the wordlist, and
+the terminal stays masked. Enabling it does not weaken any other default.
+
+To enable for a lab (both flags are required):
+
+```yaml
+output:
+  store_successful_password: true
+security:
+  allow_credential_store_on_unsafe_fs: true   # you accept the media is unprotected
+```
+
+Prefer an encrypted volume over this override whenever possible.
+
 ## Removable-media guard (a guardrail, not a boundary)
 
 `security.require_removable_media` makes the tool run only from an *activated*

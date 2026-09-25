@@ -14,7 +14,7 @@ Defaults live in `config/default.yaml`; CLI flags override individual values;
 | `security.require_authorization_confirmation` | `true` | authorization gate |
 | `security.mask_password_terminal` | `true` | terminal always masks (always on) |
 | `security.require_removable_media` | `true` | run only from activated removable media |
-| `security.allow_credential_store_on_unsafe_fs` | `false` | allow secret export on non-0600 FS |
+| `security.allow_credential_store_on_unsafe_fs` | `false` | `false`/missing: refuse credential export on a filesystem that can't enforce 0600. `true`: allow it (authorized-lab opt-in). See [security-model](security-model.md#the-allow_credential_store_on_unsafe_fs-override). |
 | `output.json` / `output.csv` | `false` | write exports |
 | `output.store_successful_password` | `false` | persist the confirmed credential (opt-in) |
 

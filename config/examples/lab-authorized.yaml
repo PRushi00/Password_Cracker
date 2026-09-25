@@ -1,0 +1,18 @@
+# Example config for AUTHORIZED lab use on removable media that cannot enforce
+# Unix permissions (e.g. exFAT USB). Pass with:  python3 main.py --config config/examples/lab-authorized.yaml ...
+#
+# WARNING: this stores the confirmed successful credential to a file whose
+# permissions the filesystem does NOT enforce (readable by anyone with the
+# media). Only use on media you accept is unprotected, or prefer an encrypted
+# volume (LUKS/VeraCrypt) with the default (secure) settings instead.
+#
+# Only the values that differ from config/default.yaml are shown; the rest keep
+# their secure defaults.
+
+output:
+  json: true
+  csv: true
+  store_successful_password: true      # persist ONLY the confirmed credential
+
+security:
+  allow_credential_store_on_unsafe_fs: true   # explicit opt-in; you accept the risk
