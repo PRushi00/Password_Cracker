@@ -1,15 +1,14 @@
-# auth-tester
+# Password_Cracker
 
-A protocol-agnostic **authorized** credential-testing tool. You give it a
-target, a username, and a wordlist; it tries each candidate through a pluggable
-protocol backend, stops on the first confirmed success, and reports the
-attempts and result.
+A protocol-agnostic **authorized** credential-testing tool (distribution name
+`password-cracker`). You give it a target, a username, and a wordlist; it tries
+each candidate through a pluggable protocol backend, stops on the first
+confirmed success, and reports the attempts and result.
 
 > ⚠️ **Authorized use only.** Only run this against systems you own or have
-> explicit, written permission to test. Unauthorized authentication attempts
-> may be illegal. The tool enforces an authorization confirmation gate by
-> default; that gate is a safeguard, not a substitute for actually having
-> permission.
+> explicit, written permission to test. It enforces an authorization
+> confirmation before every run; that gate is a safeguard, not permission.
+> Unauthorized access attempts may be illegal.
 
 ## Status
 
