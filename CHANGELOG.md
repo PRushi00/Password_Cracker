@@ -34,4 +34,4 @@ authorized credential-testing framework.
   guard restricts execution to activated media (a documented soft control, not
   a tamper-proof boundary).
 
-[0.3.0]: https://example.invalid/auth-tester/releases/tag/v0.3.0
+[0.3.0]: https://github.com/PRushi00/Password_Cracker/releases/tag/v0.3.0

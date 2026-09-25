@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "auth-tester"
+name = "password-cracker"
 version = "0.3.0"
 description = "Protocol-agnostic authorized credential-testing framework (SMB, SSH)."
 readme = "README.md"
@@ -21,7 +21,7 @@ dev = ["pytest>=8.0", "ruff>=0.6", "bandit>=1.7", "pip-audit>=2.7"]
 [project.scripts]
 # Available when installed as a dev package (`pip install -e .`). The primary
 # deployment model is run-in-place from removable media (see docs/usb-deployment.md).
-auth-tester = "interface.cli:main"
+password-cracker = "interface.cli:main"
 
 # Stable project identity — the same in every copy, clone, and backup.
 # Distinct from a per-USB deployment identity (deployment.json, gitignored).
