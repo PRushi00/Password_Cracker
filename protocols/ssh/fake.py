@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Iterable, Optional
+from typing import Iterable
 
 from protocols.ssh import errors
 from protocols.ssh.client import SshConnector

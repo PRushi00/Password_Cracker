@@ -20,13 +20,13 @@ from core.config import Config, load_config, with_overrides
 from core.controller import Controller, RunRequest
 from core.exceptions import AuthTesterError
 from core.models import AttemptResult, TestReport
+from deployment import media, verify_deployment
 from interface import interactive
 from protocols import available_protocols, create_backend
 from results import csv_exporter, json_exporter
 from results.reporter import TerminalReporter
 from security import authorization
 from security.logging import clear_secrets, get_logger
-from deployment import media, verify_deployment
 
 
 @contextlib.contextmanager

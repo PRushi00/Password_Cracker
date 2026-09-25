@@ -55,7 +55,7 @@ class ParamikoConnector(SshConnector):
         paramiko = self._load()
 
         client = paramiko.SSHClient()
-        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())  # nosec B507 - intentional: authorized lab credential test, documented in docs/security-model.md
         try:
             client.connect(
                 hostname=host,

@@ -19,7 +19,7 @@ import ipaddress
 import re
 import time
 from dataclasses import dataclass
-from typing import Iterable, List, Optional
+from typing import Iterable, List
 
 from core.config import Config
 from core.exceptions import TargetError
