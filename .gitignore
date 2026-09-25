@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results.json
+results.csv
+*.secret
+out*.json
+tests/fixtures/lab.env
+deployment.json

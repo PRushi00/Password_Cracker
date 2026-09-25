@@ -1,0 +1,11 @@
+# Runtime dependencies.
+# PyYAML is optional: config falls back to built-in defaults without it.
+PyYAML>=6.0
+
+# SMB backend (M2). Kept behind protocols/smb/impacket_connector.py so the
+# choice does not leak into the rest of the app.
+impacket>=0.11.0
+paramiko>=3.0    # SSH backend, behind protocols/ssh/paramiko_connector.py
+
+# Dev / test:
+#   pytest>=8.0

@@ -1,0 +1,25 @@
+protocol: smb
+
+concurrency: 1
+
+timeouts:
+  connection: 5
+  authentication: 5
+
+behavior:
+  stop_on_success: true
+  show_attempts: true
+
+security:
+  require_authorization_confirmation: true
+  mask_password_terminal: true
+  # Only run from an activated removable-media deployment (opsec guardrail).
+  require_removable_media: true
+  # Refuse to write a confirmed credential to a filesystem that cannot enforce
+  # 0600 (exFAT/FAT/NTFS). Use an encrypted volume for credential storage.
+  allow_credential_store_on_unsafe_fs: false
+
+output:
+  json: false
+  csv: false
+  store_successful_password: false

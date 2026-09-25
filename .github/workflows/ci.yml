@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint (ruff)
+        run: ruff check .
+      - name: Security checks (bandit)
+        # Skip the test tree; scan the application packages only.
+        run: bandit -q -r core protocols interface results security deployment
+      - name: Dependency audit (pip-audit)
+        run: pip-audit || true   # advisory: don't fail the build on advisories
+      - name: Unit tests
+        # Integration tests need a live lab; they self-skip without env.
+        # The deployment guard is bypassed for CI.
+        env:
+          AUTHTESTER_ALLOW_ANY: "1"
+        run: pytest -q -m "not integration"

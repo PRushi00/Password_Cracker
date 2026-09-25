@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auth-tester"
+version = "0.3.0"
+description = "Protocol-agnostic authorized credential-testing framework (SMB, SSH)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "PyYAML>=6.0",
+    "impacket>=0.11.0",
+    "paramiko>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "bandit>=1.7", "pip-audit>=2.7"]
+
+[project.scripts]
+# Available when installed as a dev package (`pip install -e .`). The primary
+# deployment model is run-in-place from removable media (see docs/usb-deployment.md).
+auth-tester = "interface.cli:main"
+
+# Stable project identity — the same in every copy, clone, and backup.
+# Distinct from a per-USB deployment identity (deployment.json, gitignored).
+[tool.auth_tester]
+project_id = "33e6d98a-eb14-4b56-b95d-91abb3fa5e11"
+
+[tool.setuptools]
+packages = ["core", "protocols", "protocols.smb", "protocols.ssh", "interface", "results", "security", "deployment"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a live, authorized lab (opt-in via env)"]
